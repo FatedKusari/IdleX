@@ -1,0 +1,5 @@
+All asset names and where to put them can be found in asset-names.txt (BepInEx/plugins/IdleX/resourcepacks). While everything you need naming and location wise should be auto grabbed on start and clicking "Asset List" in the IdleX settings tab, some areas might be missed. 
+
+If that is noticed please do make it known.
+
+Files must be .PNG

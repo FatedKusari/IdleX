@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>IdleX</AssemblyName>
+    <RootNamespace>IdleX</RootNamespace>
+    <Version>1.2.1</Version>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>$(NoWarn);CS0436;CS0108;CS0114;CS8632;CS0618</NoWarn>
+    <!-- The wildcard also matches a native (non-.NET) dll in BepInEx\core; MSBuild just warns about it, harmlessly. -->
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3246</MSBuildWarningsAsMessages>
+    <!-- Stop MSBuild from trying to copy game/BepInEx DLLs into our output folder -->
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+
+    <!-- Change this, or pass -p:IdleClansDir="D:\Games\Idle Clans" to dotnet build. -->
+    <IdleClansDir Condition="'$(IdleClansDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Idle Clans</IdleClansDir>
+    <BepInExDir>$(IdleClansDir)\BepInEx</BepInExDir>
+    <CoreDir>$(BepInExDir)\core</CoreDir>
+    <InteropDir>$(BepInExDir)\interop</InteropDir>
+  </PropertyGroup>
+
+  <!-- BepInEx core + the game's generated interop assemblies (created by BepInEx on first run). -->
+  <ItemGroup>
+    <Reference Include="$(CoreDir)\*.dll" Private="false" />
+    <Reference Include="$(InteropDir)\*.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- Fail fast with a clear message instead of a wall of CS0246 errors. -->
+  <Target Name="CheckGameDir" BeforeTargets="BeforeBuild;Restore">
+    <Error Condition="!Exists('$(InteropDir)')"
+           Text="IdleClansDir ('$(IdleClansDir)') doesn't contain BepInEx\interop. Run the game once with BepInEx installed, then set the right path with -p:IdleClansDir=&quot;...&quot; or edit the default in IdleX.csproj." />
+  </Target>
+
+  <!-- Copy the built dll straight into the game's plugins folder. -->
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="Exists('$(BepInExDir)\plugins')">
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(BepInExDir)\plugins\IdleX" />
+    <Message Importance="high" Text="Deployed $(AssemblyName).dll to $(BepInExDir)\plugins\IdleX" />
+  </Target>
+
+</Project>

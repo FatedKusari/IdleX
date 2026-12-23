@@ -1,0 +1,2 @@
+You can easily find the internal item names by going in game, opening the settings, 
+"IdleX > Resource Packs > Show internal item names".

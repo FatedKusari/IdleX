@@ -1,0 +1,16 @@
+# Lines starting with # are comments.
+
+# Name shown in the in-game pack menu (F8). Keep it short. (Required)
+name=Example Pack
+
+# Who made it. (Optional)
+author=Your Name
+
+# Short description. (Optional)
+description=Starter pack showing the folder layout.
+
+# Must be 1. Packs made for the original Idle Plus (pack-version=1) work unchanged. (Required)
+pack-version=1
+
+# Optional: "point" (default, crisp pixel art) or "bilinear" (smooth, better for high-res art).
+filter=point
