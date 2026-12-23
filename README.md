@@ -33,6 +33,9 @@ A standalone [BepInEx](https://github.com/BepInEx/BepInEx) mod for **Idle Clans*
 2. Put the contents of the zip into `BepInEx/plugins/`.
 3. Start the game and open **Settings > IdleX**.
 
+If you would like to build it yourself, download and extract IdleX into an area of your choice and use the following command in in a terminal of your choice `dotnet build -c Release -p:IdleClansDir="<ADD LOCATION OF IDLE CLANS DIRECTORY HERE>"`. You can find it by heading to Steam and right clicking on Idle Clans, click Browse Local Files and that is the location.
+Once command is complete it will do its magic and throw the mod where it should be. Do note, Bepinex needs to be added beforehand to make sure everything goes smooth.
+
 
 ## Console output
 Under `[Logging]` in `IdleX.cfg`:
@@ -49,3 +52,7 @@ Majority should update as you go about the game, but a restart is advised. The *
 
 ## Credits
 Resource Packs and Character Worth are inspired by **Idle Plus**, created by Uraxys.
+
+<summary>Parts that never made it</summary>
+Combat Loadout editor. Every attempt broke, so I gave up. Lucky for us all, Temsei threw it into game so everyone wins.
+</details>
